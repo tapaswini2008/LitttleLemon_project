@@ -1,0 +1,161 @@
+{
+    "type": "MySQLNotebook",
+    "version": "1.0",
+    "caption": "DB Notebook 8",
+    "content": "CREATE DATABASE IF NOT EXISTS LittleLemonDB;\nUSE LittleLemonDB;\n\nCREATE TABLE Customers (\n    CustomerID INT PRIMARY KEY,\n    CustomerName VARCHAR(100),\n    City VARCHAR(100),\n    Country VARCHAR(100),\n    PostalCode VARCHAR(20),\n    CountryCode VARCHAR(10)\n);\n\nCREATE TABLE Bookings (\n    BookingID INT AUTO_INCREMENT PRIMARY KEY,\n    BookingDate DATE NOT NULL,\n    TableNumber INT NOT NULL,\n    CustomerID INT NOT NULL,\n    FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)\n);\n\nCREATE TABLE Orders (\n    OrderID INT PRIMARY KEY,\n    OrderDate DATE,\n    DeliveryDate DATE,\n    CustomerID INT,\n    Cost DECIMAL(10,2),\n    Sales DECIMAL(10,2),\n    Quantity INT,\n    Discount DECIMAL(5,2),\n    DeliveryCost DECIMAL(10,2),\n    CourseName VARCHAR(100),\n    CuisineName VARCHAR(100),\n    StarterName VARCHAR(100),\n    DessertName VARCHAR(100),\n    Drink VARCHAR(100),\n    Sides VARCHAR(100),\n    FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)\n);\nDELIMITER $$\n\nCREATE PROCEDURE GetMaxQuantity()\nBEGIN\n    SELECT MAX(Quantity) AS MaxQuantity\n    FROM Orders;\nEND $$\n\nCREATE PROCEDURE ManageBooking(\n    IN p_BookingDate DATE,\n    IN p_TableNumber INT\n)\nBEGIN\n    SELECT\n        CASE\n            WHEN EXISTS (\n                SELECT 1\n                FROM Bookings\n                WHERE BookingDate = p_BookingDate\n                AND TableNumber = p_TableNumber\n            )\n            THEN 'Table is already booked'\n            ELSE 'Table is available'\n        END AS BookingStatus;\nEND $$\n\nCREATE PROCEDURE UpdateBooking(\n    IN p_BookingID INT,\n    IN p_BookingDate DATE\n)\nBEGIN\n    UPDATE Bookings\n    SET BookingDate = p_BookingDate\n    WHERE BookingID = p_BookingID;\nEND $$\n\nCREATE PROCEDURE AddBooking(\n    IN p_BookingID INT,\n    IN p_BookingDate DATE,\n    IN p_TableNumber INT,\n    IN p_CustomerID INT\n)\nBEGIN\n    INSERT INTO Bookings (\n        BookingID, BookingDate, TableNumber, CustomerID\n    )\n    VALUES (\n        p_BookingID, p_BookingDate, p_TableNumber, p_CustomerID\n    );\nEND $$\n\nCREATE PROCEDURE CancelBooking(\n    IN p_BookingID INT\n)\nBEGIN\n    DELETE FROM Bookings\n    WHERE BookingID = p_BookingID;\nEND $$\n\nDELIMITER ;",
+    "options": {
+        "tabSize": 4,
+        "indentSize": 4,
+        "insertSpaces": true,
+        "defaultEOL": "LF",
+        "trimAutoWhitespace": true
+    },
+    "viewState": {
+        "cursorState": [
+            {
+                "inSelectionMode": false,
+                "selectionStart": {
+                    "lineNumber": 98,
+                    "column": 12
+                },
+                "position": {
+                    "lineNumber": 98,
+                    "column": 12
+                }
+            }
+        ],
+        "viewState": {
+            "scrollLeft": 0,
+            "firstPosition": {
+                "lineNumber": 60,
+                "column": 1
+            },
+            "firstPositionDeltaTop": -10
+        },
+        "contributionsState": {
+            "editor.contrib.folding": {},
+            "editor.contrib.wordHighlighter": false
+        }
+    },
+    "contexts": [
+        {
+            "state": {
+                "start": 1,
+                "end": 98,
+                "language": "mysql",
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 44
+                        },
+                        "contentStart": 0,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 44,
+                            "length": 19
+                        },
+                        "contentStart": 45,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 63,
+                            "length": 197
+                        },
+                        "contentStart": 65,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 260,
+                            "length": 226
+                        },
+                        "contentStart": 262,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 486,
+                            "length": 473
+                        },
+                        "contentStart": 488,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": "$$",
+                        "span": {
+                            "start": 959,
+                            "length": 13
+                        },
+                        "contentStart": 960,
+                        "state": 4
+                    },
+                    {
+                        "delimiter": "$$",
+                        "span": {
+                            "start": 972,
+                            "length": 105
+                        },
+                        "contentStart": 974,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": "$$",
+                        "span": {
+                            "start": 1077,
+                            "length": 428
+                        },
+                        "contentStart": 1079,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": "$$",
+                        "span": {
+                            "start": 1505,
+                            "length": 189
+                        },
+                        "contentStart": 1507,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": "$$",
+                        "span": {
+                            "start": 1694,
+                            "length": 319
+                        },
+                        "contentStart": 1696,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": "$$",
+                        "span": {
+                            "start": 2013,
+                            "length": 131
+                        },
+                        "contentStart": 2015,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 2144,
+                            "length": 13
+                        },
+                        "contentStart": 2146,
+                        "state": 4
+                    }
+                ]
+            },
+            "data": []
+        }
+    ]
+}
